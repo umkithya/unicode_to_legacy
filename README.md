@@ -1,39 +1,71 @@
-<!--
-This README describes the package. If you publish this package to pub.dev,
-this README's contents appear on the landing page for your package.
+# unicode_to_legacy
 
-For information about how to write a good package README, see the guide for
-[writing package pages](https://dart.dev/tools/pub/writing-package-pages).
-
-For general information about developing packages, see the Dart guide for
-[creating packages](https://dart.dev/guides/libraries/create-packages)
-and the Flutter guide for
-[developing packages and plugins](https://flutter.dev/to/develop-packages).
--->
-
-TODO: Put a short description of the package here that helps potential users
-know whether this package might be useful for them.
+A Flutter/Dart package that converts **Khmer Unicode text to Limon legacy font encoding**. Useful for applications that need to render Khmer script using older Limon fonts (e.g., CapCut, legacy document systems).
 
 ## Features
 
-TODO: List what your package can do. Maybe include images, gifs, or videos.
+- Convert Khmer Unicode text to Limon legacy encoding
+- Normalize Khmer Unicode text (proper character ordering and combining marks)
+- 21 bundled Limon font families (F, R, S series + TACTENG)
+- Pure Dart implementation with zero external dependencies
+- Supports both modern Khmer and Middle Khmer variants
 
-## Getting started
+## Getting Started
 
-TODO: List prerequisites and provide or point to information on how to
-start using the package.
+Add the package to your `pubspec.yaml`:
+
+```yaml
+dependencies:
+  unicode_to_legacy:
+    git:
+      url: https://github.com/umkithya/unicode_to_legacy
+```
+
+Then register the fonts you need in your app's `pubspec.yaml`:
+
+```yaml
+flutter:
+  fonts:
+    - family: lmnf1
+      fonts:
+        - asset: packages/unicode_to_legacy/assets/font/lmnf1.ttf
+```
 
 ## Usage
 
-TODO: Include short and useful examples for package users. Add longer examples
-to `/example` folder.
-
 ```dart
-const like = 'sample';
+import 'package:unicode_to_legacy/unicode_to_legacy.dart';
+import 'package:unicode_to_legacy/khmer_normalize.dart';
+
+// Normalize the Khmer text first
+String normalized = khnormal('សួស្តី', 'km');
+
+// Convert to Limon legacy encoding
+String legacy = limon(normalized);
+
+// Display with a Limon font
+Text(
+  legacy,
+  style: TextStyle(fontFamily: 'lmnf1'),
+);
 ```
 
-## Additional information
+You can also use the class-based API:
 
-TODO: Tell users more about the package: where to find more information, how to
-contribute to the package, how to file issues, what response they can expect
-from the package authors, and more.
+```dart
+String normalized = KhmerNormalizer.normalize('សួស្តី');
+String legacy = KhmerUnicodeConverter.limon(normalized);
+```
+
+## Available Fonts
+
+| Series | Fonts |
+|--------|-------|
+| Limon F | lmnf1 - lmnf8 |
+| Limon R | lmnr1 - lmnr5 |
+| Limon S | lmns1 - lmns7 |
+| Other | TACTENG |
+
+## License
+
+BSD 3-Clause License - see [LICENSE](LICENSE) for details.

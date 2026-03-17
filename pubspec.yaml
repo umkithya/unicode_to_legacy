@@ -1,7 +1,7 @@
 name: unicode_to_legacy
-description: "A new Flutter package project."
-version: 0.0.1
-homepage:
+description: "Unicode to legacy"
+version: 1.0.0
+homepage: https://github.com/umkithya/unicode_to_legacy
 
 environment:
   sdk: ^3.7.0
