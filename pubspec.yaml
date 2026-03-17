@@ -1,0 +1,102 @@
+name: unicode_to_legacy
+description: "A new Flutter package project."
+version: 0.0.1
+homepage:
+
+environment:
+  sdk: ^3.7.0
+  flutter: ">=1.17.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+
+# For information on the generic Dart part of this file, see the
+# following page: https://dart.dev/tools/pub/pubspec
+
+# The following section is specific to Flutter packages.
+flutter:
+
+  # To add assets to your package, add an assets section, like this:
+  assets:
+    - assets/font/
+
+  # For details regarding assets in packages, see
+  # https://flutter.dev/to/asset-from-package
+  #
+  # An image asset can refer to one or more resolution-specific "variants", see
+  # https://flutter.dev/to/resolution-aware-images
+
+  # Custom Limon fonts for Khmer text conversion
+  fonts:
+    - family: lmnf1
+      fonts:
+        - asset: assets/font/lmnf1.ttf
+    - family: lmnf2
+      fonts:
+        - asset: assets/font/lmnf2.ttf
+    - family: lmnf3
+      fonts:
+        - asset: assets/font/lmnf3.ttf
+    - family: lmnf4
+      fonts:
+        - asset: assets/font/lmnf4.ttf
+    - family: lmnf5
+      fonts:
+        - asset: assets/font/lmnf5.ttf
+    - family: lmnf6
+      fonts:
+        - asset: assets/font/lmnf6.ttf
+    - family: lmnf7
+      fonts:
+        - asset: assets/font/lmnf7.ttf
+    - family: lmnf8
+      fonts:
+        - asset: assets/font/lmnf8.ttf
+    - family: lmnr1
+      fonts:
+        - asset: assets/font/lmnr1.ttf
+    - family: lmnr2
+      fonts:
+        - asset: assets/font/lmnr2.ttf
+    - family: lmnr3
+      fonts:
+        - asset: assets/font/lmnr3.ttf
+    - family: lmnr4
+      fonts:
+        - asset: assets/font/lmnr4.ttf
+    - family: lmnr5
+      fonts:
+        - asset: assets/font/lmnr5.ttf
+    - family: lmns1
+      fonts:
+        - asset: assets/font/lmns1.ttf
+    - family: lmns2
+      fonts:
+        - asset: assets/font/lmns2.ttf
+    - family: lmns3
+      fonts:
+        - asset: assets/font/lmns3.ttf
+    - family: lmns4
+      fonts:
+        - asset: assets/font/lmns4.ttf
+    - family: lmns5
+      fonts:
+        - asset: assets/font/lmns5.ttf
+    - family: lmns6
+      fonts:
+        - asset: assets/font/lmns6.ttf
+    - family: lmns7
+      fonts:
+        - asset: assets/font/lmns7.ttf
+    - family: TACTENG
+      fonts:
+        - asset: assets/font/TACTENG.TTF
+  
+  # For details regarding fonts in packages, see
+  # https://flutter.dev/to/font-from-package
