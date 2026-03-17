@@ -1,6 +1,6 @@
 name: unicode_to_legacy
 description: "Unicode to legacy"
-version: 1.0.0
+version: 1.0.1
 homepage: https://github.com/umkithya/unicode_to_legacy
 
 environment:
@@ -15,6 +15,7 @@ dev_dependencies:
   flutter_test:
     sdk: flutter
   flutter_lints: ^5.0.0
+  test: ^1.26.3
 
 # For information on the generic Dart part of this file, see the
 # following page: https://dart.dev/tools/pub/pubspec

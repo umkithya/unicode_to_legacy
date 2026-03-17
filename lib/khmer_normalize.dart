@@ -141,8 +141,8 @@ class KhmerNormalizer {
     );
 
     // Map compound vowel sequences
-    text = text.replaceAll(RegExp(r'\u17C1([\u17BB-\u17BD]?)\u17B8'), r'\u17BE$1');
-    text = text.replaceAll(RegExp(r'\u17C1([\u17BB-\u17BD]?)\u17B6'), r'\u17C4$1');
+    text = text.replaceAllMapped(RegExp('\u17C1([\u17BB-\u17BD]?)\u17B8'), (m) => '\u17BE${m[1]}');
+    text = text.replaceAllMapped(RegExp('\u17C1([\u17BB-\u17BD]?)\u17B6'), (m) => '\u17C4${m[1]}');
 
     text = text.replaceAll(RegExp(r'(\u17BE)(\u17BB)'), r'$2$1');
 
@@ -150,7 +150,7 @@ class KhmerNormalizer {
     // (simplified version of the complex regex patterns from the original)
 
     text = text.replaceAll(RegExp(r'(\u17D2\u179A)(\u17D2[\u1780-\u17B3])'), r'$2$1');
-    text = text.replaceAll(RegExp(r'(\u17D2)\u178A'), r'$1\u178F');
+    text = text.replaceAllMapped(RegExp('\u17D2\u178A'), (m) => '\u17D2\u178F');
 
     return text;
   }

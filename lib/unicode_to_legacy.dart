@@ -480,7 +480,11 @@ class KhmerUnicodeConverter {
     text = text.replaceAll(RegExp(r'[\u1780-\u17ff]\u17c9\u17b9'), 'uw');
     text = text.replaceAll(RegExp(r'[\u1780-\u17ff]\u17c9\u17ba'), 'uW');
 
-    // Step 3: Apply replacements (coeng first, exactly from JS)
+    // Step 3: Build replacement maps, sorted by key length descending
+    // to ensure longer matches are preferred (e.g., "បា" before "ប")
+    List<MapEntry<String, String>> coengReplacements = [];
+    List<MapEntry<String, String>> nonCoengReplacements = [];
+
     for (var replacer in _limonReplacers) {
       String replacement =
           replacer[0] is List
@@ -489,22 +493,21 @@ class KhmerUnicodeConverter {
       String replacerText = replacer[1];
 
       if (replacerText.contains('\u17d2')) {
-        text = text.replaceAll(replacerText, replacement);
+        coengReplacements.add(MapEntry(replacerText, replacement));
+      } else {
+        nonCoengReplacements.add(MapEntry(replacerText, replacement));
       }
     }
 
-    // Step 4: Apply non-coeng replacements
-    for (var replacer in _limonReplacers) {
-      String replacement =
-          replacer[0] is List
-              ? String.fromCharCodes(List<int>.from(replacer[0]))
-              : String.fromCharCode(replacer[0]);
-      String replacerText = replacer[1];
+    // Sort both lists by key length descending (longer matches first)
+    coengReplacements.sort((a, b) => b.key.length.compareTo(a.key.length));
+    nonCoengReplacements.sort((a, b) => b.key.length.compareTo(a.key.length));
 
-      if (!replacerText.contains('\u17d2')) {
-        text = text.replaceAll(replacerText, replacement);
-      }
-    }
+    // Apply coeng replacements first using single-pass approach
+    text = _singlePassReplace(text, coengReplacements);
+
+    // Step 4: Apply non-coeng replacements using single-pass approach
+    text = _singlePassReplace(text, nonCoengReplacements);
 
     // Step 5: Clean up marks (exactly from JS)
     text = text.replaceAll('\u17ea', '');
@@ -512,8 +515,35 @@ class KhmerUnicodeConverter {
     return text;
   }
 
+  /// Single-pass replacement to prevent cascading replacements.
+  /// Scans left-to-right, tries longest match first at each position.
+  static String _singlePassReplace(
+      String text, List<MapEntry<String, String>> replacements) {
+    if (replacements.isEmpty || text.isEmpty) return text;
 
-  
+    StringBuffer result = StringBuffer();
+    int i = 0;
+
+    while (i < text.length) {
+      bool matched = false;
+      for (var entry in replacements) {
+        String key = entry.key;
+        if (i + key.length <= text.length &&
+            text.substring(i, i + key.length) == key) {
+          result.write(entry.value);
+          i += key.length;
+          matched = true;
+          break;
+        }
+      }
+      if (!matched) {
+        result.writeCharCode(text.codeUnitAt(i));
+        i++;
+      }
+    }
+
+    return result.toString();
+  }
 }
 
 /// Convenience function matching JavaScript API
